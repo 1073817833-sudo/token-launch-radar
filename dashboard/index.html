@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Pre-token protocols, ranked by what their token would be worth if it launched today.</p>
+  </div>
+  <div class="asof" id="asof">Snapshot —</div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="method">
+  <h2>How the value is worked out</h2>
+  <p>Implied value = TVL × comparables multiple × growth factor × age factor × 0.6 launch haircut.
+  The multiple is the median market-cap / TVL of the protocols in the same category whose token
+  already trades (winsorized, shrunk toward the market median when the category has few peers).
+  Growth is the 7-day TVL change, age is how long the protocol has run with no token. A token that
+  may never launch is worth less than one that trades — that is the 0.6. Nothing here is a
+  prediction of whether or when a token launches; the numbers are this radar's own claim.</p>
+  <p class="fine">Source: DefiLlama protocols snapshot. “Records no token” means DefiLlama carries
+  no token for the protocol — not proof it has none. Centralized exchanges and wrapped, staked or
+  bridged products of tokens that already trade are set aside, never ranked. A protocol the house
+  left off the watchlist because DefiLlama names a parent for it cannot be spotted from the
+  snapshot's ten fields, so rows flagged “below the floor” deserve that check before farming.</p>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort by">
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: oldest first</option>
+  </select>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th class="num">Multiple</th><th class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+</main>
+
+<aside id="detail" hidden></aside>
+
+<footer>
+  <p>Token Launch Radar — built from the sealed DefiLlama snapshot. Implied values are the entry's
+  own claim, never a prediction and never financial advice.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
